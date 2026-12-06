@@ -1,0 +1,12 @@
+export { roleRepository } from './role.repository';
+export { schoolRepository } from './school.repository';
+export { userRepository } from './user.repository';
+export { studentRepository } from './student.repository';
+export { locationRepository } from './location.repository';
+export { classRepository } from './class.repository';
+export { createMasterRepository } from './master.repository';
+export { parentRepository } from './parent.repository';
+export { revokedTokenRepository } from './revoked-token.repository';
+export { academicYearRepository } from './academic-year.repository';
+export { studentClassRepository } from './student-class.repository';
+export { examRepository } from './exam.repository';

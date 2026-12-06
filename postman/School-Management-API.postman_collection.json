@@ -1,0 +1,3462 @@
+{
+  "info": {
+    "name": "School Management API",
+    "description": "All endpoints of schoolAPi_Management.\n\n1. Set `host` (default http://localhost:5000; `baseUrl` = `{{host}}/api/v1`).\n2. Run **Auth → Login**: it stores `token`, `school_id` and `school_code` in the collection variables.\n3. Every other request uses them. superAdmin has no school: set `school_id` / `school_code` by hand.\n\nSee docs/API.md for full field rules.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "host",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "baseUrl",
+      "value": "{{host}}/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "school_id",
+      "value": "1"
+    },
+    {
+      "key": "school_code",
+      "value": "HPS001"
+    },
+    {
+      "key": "student_id",
+      "value": "1"
+    },
+    {
+      "key": "department_id",
+      "value": "1"
+    },
+    {
+      "key": "teacher_role_id",
+      "value": "1"
+    },
+    {
+      "key": "subject_id",
+      "value": "1"
+    },
+    {
+      "key": "state_id",
+      "value": "2"
+    },
+    {
+      "key": "district_id",
+      "value": "19"
+    },
+    {
+      "key": "academic_year_id",
+      "value": "1"
+    },
+    {
+      "key": "class_id",
+      "value": "7"
+    },
+    {
+      "key": "section_id",
+      "value": "12"
+    },
+    {
+      "key": "exam_id",
+      "value": "1"
+    },
+    {
+      "key": "schedule_id",
+      "value": "1"
+    },
+    {
+      "key": "staff_id",
+      "value": "1"
+    },
+    {
+      "key": "parent_aadhar_no",
+      "value": "345678901238"
+    },
+    {
+      "key": "login_user_id",
+      "value": "HPS001ST0001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{host}}/health",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "GET /health (outside /api/v1). 200 when the database is up, 503 when down."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Saves the token (and the user's school) into collection variables.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"superadmin\",\n  \"password\": \"<password>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.success && res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('token', res.data.token);",
+                  "  const u = res.data.user;",
+                  "  if (u && u.school_id) { pm.collectionVariables.set('school_id', String(u.school_id)); }",
+                  "  if (u && u.school_code) { pm.collectionVariables.set('school_code', u.school_code); }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/change-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "change-password"
+              ]
+            },
+            "description": "Required after first login. Saves the new token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"<current>\",\n  \"new_password\": \"NewPass#2026\",\n  \"confirm_password\": \"NewPass#2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.success && res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('token', res.data.token);",
+                  "  const u = res.data.user;",
+                  "  if (u && u.school_id) { pm.collectionVariables.set('school_id', String(u.school_id)); }",
+                  "  if (u && u.school_code) { pm.collectionVariables.set('school_code', u.school_code); }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Revokes the current token (the one in Authorization). Other sessions stay logged in. Then clears the token variable."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('token', ''); }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Locations (open)",
+      "item": [
+        {
+          "name": "Get States",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/states",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "states"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Get Districts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/districts?state_id={{state_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "districts"
+              ],
+              "query": [
+                {
+                  "key": "state_id",
+                  "value": "{{state_id}}"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Get Cities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cities?district_id={{district_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cities"
+              ],
+              "query": [
+                {
+                  "key": "district_id",
+                  "value": "{{district_id}}"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schools",
+      "item": [
+        {
+          "name": "Get Schools",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getSchools?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getSchools"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "Active",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "superAdmin only. Lists all schools, newest first, with state/district/city names. Filters: search (name/code/email/founder), status (Active or InActive)."
+          }
+        },
+        {
+          "name": "School Registration",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/schoolRegistration",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "schoolRegistration"
+              ]
+            },
+            "description": "superAdmin only. Pick a logo file before sending. Emails the admin's credentials to school_emailid.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "school_name",
+                  "value": "Nethaji Public School",
+                  "type": "text",
+                  "description": ""
+                },
+                {
+                  "key": "founder_name",
+                  "value": "Ravi Kumar",
+                  "type": "text",
+                  "description": ""
+                },
+                {
+                  "key": "school_emailid",
+                  "value": "school@example.com",
+                  "type": "text",
+                  "description": ""
+                },
+                {
+                  "key": "founder_phone_no",
+                  "value": "9876543210",
+                  "type": "text",
+                  "description": ""
+                },
+                {
+                  "key": "address",
+                  "value": "12 MG Road, Vijayawada",
+                  "type": "text",
+                  "description": ""
+                },
+                {
+                  "key": "state_id",
+                  "value": "{{state_id}}",
+                  "type": "text",
+                  "description": ""
+                },
+                {
+                  "key": "district_id",
+                  "value": "{{district_id}}",
+                  "type": "text",
+                  "description": ""
+                },
+                {
+                  "key": "city_id",
+                  "value": "147",
+                  "type": "text",
+                  "description": ""
+                },
+                {
+                  "key": "pincode",
+                  "value": "520010",
+                  "type": "text",
+                  "description": ""
+                },
+                {
+                  "key": "banner_text_color",
+                  "value": "#FFFFFF",
+                  "type": "text",
+                  "description": ""
+                },
+                {
+                  "key": "banner_background_color",
+                  "value": "#1E3A8A",
+                  "type": "text",
+                  "description": ""
+                },
+                {
+                  "key": "logo",
+                  "type": "file",
+                  "src": [],
+                  "description": "PNG/JPG, max 2 MB"
+                },
+                {
+                  "key": "school_code",
+                  "value": "",
+                  "type": "text",
+                  "description": "Optional: generated if empty",
+                  "disabled": true
+                },
+                {
+                  "key": "school_reg_no",
+                  "value": "",
+                  "type": "text",
+                  "description": "Optional",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Save Student Details",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saveStudentDetails",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saveStudentDetails"
+              ]
+            },
+            "description": "Roles: admin, principal, classTeacher. JSON body. class_id from Get Classes; section_id required when the class has sections. Places the student in the current academic year with the next roll number; creates the parent (new family) and student logins and emails them.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Ravi\",\n  \"st_dob\": \"2015-06-10\",\n  \"gender\": \"Male\",\n  \"blood_group\": \"B+\",\n  \"father_name\": \"K. Suresh\",\n  \"mother_name\": \"Lakshmi\",\n  \"father_phone_no\": \"9876543210\",\n  \"mother_phone_no\": \"9876543211\",\n  \"email_id\": \"parent@example.com\",\n  \"st_addhar_no\": \"234567890124\",\n  \"father_addhar_no\": \"345678901238\",\n  \"mother_addhar_no\": \"456789012341\",\n  \"nationality\": \"Indian\",\n  \"religion\": \"Hindu\",\n  \"caste\": \"BC-A\",\n  \"address\": \"12 MG Road, Vijayawada\",\n  \"state_id\": 2,\n  \"district_id\": 19,\n  \"city_id\": 147,\n  \"pin_code\": \"520010\",\n  \"admission_date\": \"2026-06-01\",\n  \"class_id\": 7,\n  \"section_id\": 12\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Student Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getStudentDetails?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getStudentDetails"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "Active",
+                  "disabled": true
+                },
+                {
+                  "key": "class_id",
+                  "value": "7",
+                  "disabled": true
+                },
+                {
+                  "key": "section_id",
+                  "value": "12",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Roles: admin, principal, classTeacher, teacher."
+          }
+        },
+        {
+          "name": "Update Student Details",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/updateStudentDetails/{{student_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "updateStudentDetails",
+                "{{student_id}}"
+              ]
+            },
+            "description": "Partial update: only enabled fields / files are changed.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "first_name",
+                  "value": "Ravi Kumar",
+                  "type": "text",
+                  "description": ""
+                },
+                {
+                  "key": "status",
+                  "value": "Inactive",
+                  "type": "text",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "st_photo",
+                  "type": "file",
+                  "src": [],
+                  "description": "Optional new photo",
+                  "disabled": true
+                },
+                {
+                  "key": "st_addhar",
+                  "type": "file",
+                  "src": [],
+                  "description": "Optional new Aadhaar copy",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bulk Upload Students (Excel)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/bulkUploadStudents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bulkUploadStudents"
+              ]
+            },
+            "description": "Roles: superAdmin, admin, principal, classTeacher. Pick the filled students_bulk_upload_template.xlsx in \"file\". All or nothing; login emails are sent in the background.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "description": "students_bulk_upload_template.xlsx"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Download Student Template",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/downloadStudentTemplate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "downloadStudentTemplate"
+              ]
+            },
+            "description": "Blank students_bulk_upload_template.xlsx (use Send and Download)."
+          }
+        },
+        {
+          "name": "Resend Login Details",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/resendLoginDetails",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resendLoginDetails"
+              ]
+            },
+            "description": "New password for a parent / student login, or a staff login the caller may manage (admin: any staff; principal: teacher / classTeacher). Emailed to the login's email; returned as temporary_password only if the email fails.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"{{login_user_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Upload Student Documents",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/uploadStudentDocuments/{{student_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "uploadStudentDocuments",
+                "{{student_id}}"
+              ]
+            },
+            "description": "Roles: parent (own children) or student (self). Log in as the parent / student first. Send st_addhar (PNG/JPG/PDF) and / or st_photo (PNG/JPG).",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "st_addhar",
+                  "type": "file",
+                  "src": [],
+                  "description": "Aadhaar copy: PNG, JPG or PDF"
+                },
+                {
+                  "key": "st_photo",
+                  "type": "file",
+                  "src": [],
+                  "description": "Photo: PNG or JPG"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Parents",
+      "item": [
+        {
+          "name": "Get Parent Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getParentDetails?aadhar_no={{parent_aadhar_no}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getParentDetails"
+              ],
+              "query": [
+                {
+                  "key": "aadhar_no",
+                  "value": "{{parent_aadhar_no}}"
+                }
+              ]
+            },
+            "description": "Roles: superAdmin, admin, principal, classTeacher. Finds the family by the father's or mother's Aadhaar number, with its students."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Classes and Sections",
+      "item": [
+        {
+          "name": "Create Classes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/createClasses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "createClasses"
+              ]
+            },
+            "description": "Roles: superAdmin, admin, principal. One class ({\"class_name\": \"5\"}) or several ({\"class_names\": [...]}). Names must be unique among the school's active classes.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"class_names\": [\n    \"LKG\",\n    \"UKG\",\n    \"1\",\n    \"2\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Classes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getClasses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getClasses"
+              ]
+            },
+            "description": "Roles: superAdmin, admin, principal. Active classes of the school, oldest first."
+          }
+        },
+        {
+          "name": "Update Class",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/updateClass/{{class_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "updateClass",
+                "{{class_id}}"
+              ]
+            },
+            "description": "Roles: superAdmin, admin, principal. Rename a class.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"class_name\": \"1st\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Class",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/deleteClass/{{class_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deleteClass",
+                "{{class_id}}"
+              ]
+            },
+            "description": "Roles: superAdmin, admin, principal. Soft delete: the class and its sections become InActive."
+          }
+        },
+        {
+          "name": "Create Sections",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/createSections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "createSections"
+              ]
+            },
+            "description": "Roles: superAdmin, admin, principal. One section ({\"section_name\": \"A\"}) or several ({\"section_names\": [...]}) for a class.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"class_id\": \"{{class_id}}\",\n  \"section_names\": [\n    \"A\",\n    \"B\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Sections",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getSections?class_id={{class_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getSections"
+              ],
+              "query": [
+                {
+                  "key": "class_id",
+                  "value": "{{class_id}}"
+                }
+              ]
+            },
+            "description": "Roles: superAdmin, admin, principal. Active sections; all of the school without class_id."
+          }
+        },
+        {
+          "name": "Update Section",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/updateSection/{{section_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "updateSection",
+                "{{section_id}}"
+              ]
+            },
+            "description": "Roles: superAdmin, admin, principal. Rename a section.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"section_name\": \"C\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Section",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/deleteSection/{{section_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deleteSection",
+                "{{section_id}}"
+              ]
+            },
+            "description": "Roles: superAdmin, admin, principal. Soft delete: the section becomes InActive."
+          }
+        }
+      ]
+    },
+    {
+      "name": "School Masters",
+      "item": [
+        {
+          "name": "Departments",
+          "item": [
+            {
+              "name": "Save Department",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "school_id",
+                    "value": "{{school_id}}"
+                  },
+                  {
+                    "key": "school_code",
+                    "value": "{{school_code}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/saveDepartment",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "saveDepartment"
+                  ]
+                },
+                "description": "Roles: admin, principal, classTeacher (superAdmin any school). 409 if the record already exists in this school (case-insensitive).",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"department_name\": \"Computer Science\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Get Departments",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "school_id",
+                    "value": "{{school_id}}"
+                  },
+                  {
+                    "key": "school_code",
+                    "value": "{{school_code}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/getDepartments?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "getDepartments"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "A",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Paginated, newest first. Enable `search` / `status` (A or I) as needed."
+              }
+            },
+            {
+              "name": "Update Department",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "school_id",
+                    "value": "{{school_id}}"
+                  },
+                  {
+                    "key": "school_code",
+                    "value": "{{school_code}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/updateDepartment/{{department_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "updateDepartment",
+                    "{{department_id}}"
+                  ]
+                },
+                "description": "Partial update: send only the fields to change. 409 if renamed to a value another record uses.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"department_name\": \"Computer Science\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Bulk Upload Departments (Excel)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "school_id",
+                    "value": "{{school_id}}"
+                  },
+                  {
+                    "key": "school_code",
+                    "value": "{{school_code}}"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": "templates/departments_bulk_upload_template.xlsx",
+                      "description": "Filled-in .xlsx template (see Download template)"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/bulkUploadDepartments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "bulkUploadDepartments"
+                  ]
+                },
+                "description": "Roles: admin, principal, classTeacher (superAdmin any school). multipart field `file` (.xlsx). All or nothing: any invalid / repeated / existing row -> 400/409 with row-numbered errors and nothing saved. Pick the file again in Postman after importing."
+              }
+            },
+            {
+              "name": "Download Department Template",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/downloadDepartmentTemplate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "downloadDepartmentTemplate"
+                  ]
+                },
+                "description": "Blank Excel template for the bulk upload. Use Send and Download in Postman."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Teacher Roles",
+          "item": [
+            {
+              "name": "Save Teacher Role",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "school_id",
+                    "value": "{{school_id}}"
+                  },
+                  {
+                    "key": "school_code",
+                    "value": "{{school_code}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/saveTeacherRole",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "saveTeacherRole"
+                  ]
+                },
+                "description": "Roles: admin, principal, classTeacher (superAdmin any school). 409 if the record already exists in this school (case-insensitive).",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"teacher_role_name\": \"Subject Teacher\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Get Teacher Roles",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "school_id",
+                    "value": "{{school_id}}"
+                  },
+                  {
+                    "key": "school_code",
+                    "value": "{{school_code}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/getTeacherRoles?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "getTeacherRoles"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "A",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Paginated, newest first. Enable `search` / `status` (A or I) as needed."
+              }
+            },
+            {
+              "name": "Update Teacher Role",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "school_id",
+                    "value": "{{school_id}}"
+                  },
+                  {
+                    "key": "school_code",
+                    "value": "{{school_code}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/updateTeacherRole/{{teacher_role_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "updateTeacherRole",
+                    "{{teacher_role_id}}"
+                  ]
+                },
+                "description": "Partial update: send only the fields to change. 409 if renamed to a value another record uses.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"teacher_role_name\": \"Subject Teacher\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Bulk Upload Teacher Roles (Excel)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "school_id",
+                    "value": "{{school_id}}"
+                  },
+                  {
+                    "key": "school_code",
+                    "value": "{{school_code}}"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": "templates/teacher_roles_bulk_upload_template.xlsx",
+                      "description": "Filled-in .xlsx template (see Download template)"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/bulkUploadTeacherRoles",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "bulkUploadTeacherRoles"
+                  ]
+                },
+                "description": "Roles: admin, principal, classTeacher (superAdmin any school). multipart field `file` (.xlsx). All or nothing: any invalid / repeated / existing row -> 400/409 with row-numbered errors and nothing saved. Pick the file again in Postman after importing."
+              }
+            },
+            {
+              "name": "Download TeacherRole Template",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/downloadTeacherRoleTemplate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "downloadTeacherRoleTemplate"
+                  ]
+                },
+                "description": "Blank Excel template for the bulk upload. Use Send and Download in Postman."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Subjects",
+          "item": [
+            {
+              "name": "Save Subject",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "school_id",
+                    "value": "{{school_id}}"
+                  },
+                  {
+                    "key": "school_code",
+                    "value": "{{school_code}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/saveSubject",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "saveSubject"
+                  ]
+                },
+                "description": "Roles: admin, principal, classTeacher (superAdmin any school). 409 if the record already exists in this school (case-insensitive).",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"subject_name\": \"Mathematics\",\n  \"subject_code\": \"MAT-101\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Get Subjects",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "school_id",
+                    "value": "{{school_id}}"
+                  },
+                  {
+                    "key": "school_code",
+                    "value": "{{school_code}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/getSubjects?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "getSubjects"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "A",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Paginated, newest first. Enable `search` / `status` (A or I) as needed."
+              }
+            },
+            {
+              "name": "Update Subject",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "school_id",
+                    "value": "{{school_id}}"
+                  },
+                  {
+                    "key": "school_code",
+                    "value": "{{school_code}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/updateSubject/{{subject_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "updateSubject",
+                    "{{subject_id}}"
+                  ]
+                },
+                "description": "Partial update: send only the fields to change. 409 if renamed to a value another record uses.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"subject_name\": \"Mathematics\",\n  \"subject_code\": \"MAT-101\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Bulk Upload Subjects (Excel)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "school_id",
+                    "value": "{{school_id}}"
+                  },
+                  {
+                    "key": "school_code",
+                    "value": "{{school_code}}"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": "templates/subjects_bulk_upload_template.xlsx",
+                      "description": "Filled-in .xlsx template (see Download template)"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/bulkUploadSubjects",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "bulkUploadSubjects"
+                  ]
+                },
+                "description": "Roles: admin, principal, classTeacher (superAdmin any school). multipart field `file` (.xlsx). All or nothing: any invalid / repeated / existing row -> 400/409 with row-numbered errors and nothing saved. Pick the file again in Postman after importing."
+              }
+            },
+            {
+              "name": "Download Subject Template",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/downloadSubjectTemplate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "downloadSubjectTemplate"
+                  ]
+                },
+                "description": "Blank Excel template for the bulk upload. Use Send and Download in Postman."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Staff",
+      "item": [
+        {
+          "name": "Save Staff Details (JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saveStaffDetails",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saveStaffDetails"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"classTeacher\",\n  \"first_name\": \"Anitha\",\n  \"last_name\": \"Reddy\",\n  \"gender\": \"Female\",\n  \"dob\": \"1988-04-12\",\n  \"blood_group\": \"O+\",\n  \"marital_status\": \"Married\",\n  \"phone_no\": \"9876501234\",\n  \"alt_phone_no\": \"9876501235\",\n  \"email_id\": \"anitha@example.com\",\n  \"aadhar_no\": \"234567890124\",\n  \"pan_no\": \"ABCDE1234F\",\n  \"qualification\": \"M.Sc, B.Ed\",\n  \"experience_years\": 8,\n  \"salary\": 45000,\n  \"department_id\": \"{{department_id}}\",\n  \"teacher_role_id\": \"{{teacher_role_id}}\",\n  \"joining_date\": \"2024-06-01\",\n  \"address\": \"4-12 Gandhi Nagar, Guntur\",\n  \"state_id\": \"{{state_id}}\",\n  \"district_id\": \"{{district_id}}\",\n  \"city_id\": \"147\",\n  \"pin_code\": \"522002\",\n  \"class_teacher_of\": {\n    \"class_id\": \"{{class_id}}\",\n    \"section_id\": \"{{section_id}}\"\n  },\n  \"subject_mappings\": [\n    {\n      \"class_id\": \"{{class_id}}\",\n      \"section_id\": \"{{section_id}}\",\n      \"subject_id\": \"{{subject_id}}\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Roles: superAdmin, admin, principal (principal: teacher / classTeacher only). Creates the staff record and its login (user_id = employee_no, e.g. HPS001SF0001) and emails the login details. class_teacher_of: classTeacher only. subject_mappings: teacher / classTeacher only."
+          }
+        },
+        {
+          "name": "Save Staff Details (with photo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saveStaffDetails",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saveStaffDetails"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "role",
+                  "value": "teacher",
+                  "type": "text"
+                },
+                {
+                  "key": "first_name",
+                  "value": "Ramesh",
+                  "type": "text"
+                },
+                {
+                  "key": "last_name",
+                  "value": "Kumar",
+                  "type": "text"
+                },
+                {
+                  "key": "gender",
+                  "value": "Male",
+                  "type": "text"
+                },
+                {
+                  "key": "dob",
+                  "value": "1985-09-20",
+                  "type": "text"
+                },
+                {
+                  "key": "marital_status",
+                  "value": "Married",
+                  "type": "text"
+                },
+                {
+                  "key": "phone_no",
+                  "value": "9876502345",
+                  "type": "text"
+                },
+                {
+                  "key": "email_id",
+                  "value": "ramesh@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "aadhar_no",
+                  "value": "345678901238",
+                  "type": "text"
+                },
+                {
+                  "key": "qualification",
+                  "value": "M.A, B.Ed",
+                  "type": "text"
+                },
+                {
+                  "key": "joining_date",
+                  "value": "2023-06-15",
+                  "type": "text"
+                },
+                {
+                  "key": "address",
+                  "value": "7 Main Road, Guntur",
+                  "type": "text"
+                },
+                {
+                  "key": "state_id",
+                  "value": "{{state_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "district_id",
+                  "value": "{{district_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "city_id",
+                  "value": "147",
+                  "type": "text"
+                },
+                {
+                  "key": "pin_code",
+                  "value": "522002",
+                  "type": "text"
+                },
+                {
+                  "key": "subject_mappings",
+                  "value": "[{\"class_id\":{{class_id}},\"subject_id\":{{subject_id}}}]",
+                  "type": "text"
+                },
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "description": "Multipart: pick a PNG/JPG in \"photo\" before sending. class_teacher_of / subject_mappings are JSON text."
+          }
+        },
+        {
+          "name": "Get Staff Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getStaffDetails?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getStaffDetails"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "role",
+                  "value": "teacher",
+                  "disabled": true
+                },
+                {
+                  "key": "department_id",
+                  "value": "{{department_id}}",
+                  "disabled": true
+                },
+                {
+                  "key": "class_id",
+                  "value": "{{class_id}}",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "Active",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Paginated list of the header school's staff with role, department, designation, class teacher class and subject mappings."
+          }
+        },
+        {
+          "name": "Get Staff By Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getStaffDetails/{{staff_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getStaffDetails",
+                "{{staff_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Staff Details",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/updateStaffDetails/{{staff_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "updateStaffDetails",
+                "{{staff_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"salary\": 48000,\n  \"subject_mappings\": [\n    {\n      \"class_id\": \"{{class_id}}\",\n      \"section_id\": \"{{section_id}}\",\n      \"subject_id\": \"{{subject_id}}\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Partial update. null clears optional fields / class_teacher_of; subject_mappings replaces the list ([] clears). role changes the login role; status Inactive blocks the login. Multipart with \"photo\" also accepted."
+          }
+        },
+        {
+          "name": "Bulk Upload Staff",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/bulkUploadStaff",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bulkUploadStaff"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "description": "Pick the filled staff_bulk_upload_template.xlsx in \"file\". All or nothing; login emails are sent in the background."
+          }
+        },
+        {
+          "name": "Download Staff Template",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/downloadStaffTemplate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "downloadStaffTemplate"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Academic Years",
+      "item": [
+        {
+          "name": "Create Academic Year",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/createAcademicYear",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "createAcademicYear"
+              ]
+            },
+            "description": "Roles: admin, principal. is_current optional (the first year of a school is always current).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"year_name\": \"2027-28\",\n  \"start_date\": \"2027-04-01\",\n  \"end_date\": \"2028-03-31\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Academic Years",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getAcademicYears",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getAcademicYears"
+              ]
+            },
+            "description": "Roles: admin, principal, classTeacher, teacher."
+          }
+        },
+        {
+          "name": "Update Academic Year",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/updateAcademicYear/{{academic_year_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "updateAcademicYear",
+                "{{academic_year_id}}"
+              ]
+            },
+            "description": "Roles: admin, principal. Any of year_name, start_date, end_date.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"end_date\": \"2028-04-30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Set Current Academic Year",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/setCurrentAcademicYear/{{academic_year_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "setCurrentAcademicYear",
+                "{{academic_year_id}}"
+              ]
+            },
+            "description": "Roles: admin, principal. Refreshes every student's current class from this year."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Student Classes",
+      "item": [
+        {
+          "name": "Assign Students Class",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/assignStudentsClass",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assignStudentsClass"
+              ]
+            },
+            "description": "Roles: admin, principal. Places students in a class / section (default current year). correct_existing: true moves students from another class (data correction).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"class_id\": 7,\n  \"section_id\": 12,\n  \"student_ids\": [\n    1,\n    2\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Change Student Section",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/changeStudentSection/{{student_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "changeStudentSection",
+                "{{student_id}}"
+              ]
+            },
+            "description": "Roles: admin, principal. Same class, current year. reason_code: PARENT_REQUEST, BALANCE_STRENGTH, DISCIPLINE, MEDIUM_CHANGE, ACADEMIC, OTHER (remarks required).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to_section_id\": 13,\n  \"reason_code\": \"PARENT_REQUEST\",\n  \"remarks\": \"Sibling in 5-B, same pickup\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Class Students",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getClassStudents?class_id={{class_id}}&section_id={{section_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getClassStudents"
+              ],
+              "query": [
+                {
+                  "key": "class_id",
+                  "value": "{{class_id}}"
+                },
+                {
+                  "key": "section_id",
+                  "value": "{{section_id}}"
+                }
+              ]
+            },
+            "description": "Roles: admin, principal, classTeacher, teacher. Roll-number order. Optional academic_year_id, status."
+          }
+        },
+        {
+          "name": "Get Student Class History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getStudentClassHistory/{{student_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getStudentClassHistory",
+                "{{student_id}}"
+              ]
+            },
+            "description": "Staff, or parent (own children) / student (self). Classes by year and section moves."
+          }
+        },
+        {
+          "name": "Get Section Changes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getSectionChanges?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getSectionChanges"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Roles: admin, principal. Optional academic_year_id, class_id, reason_code."
+          }
+        },
+        {
+          "name": "Generate Roll Numbers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/generateRollNumbers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "generateRollNumbers"
+              ]
+            },
+            "description": "Roles: admin, principal. mode fill_missing (default) or renumber_all (needs confirm: true). order alphabetical, admission_date or gender_then_alphabetical.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"class_id\": 7,\n  \"section_id\": 12,\n  \"order\": \"alphabetical\",\n  \"mode\": \"fill_missing\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Roll No",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/updateRollNo/{{student_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "updateRollNo",
+                "{{student_id}}"
+              ]
+            },
+            "description": "Roles: admin, principal. swap: true swaps with the student who has the number.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roll_no\": 5,\n  \"swap\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Promote Students",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/promoteStudents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "promoteStudents"
+              ]
+            },
+            "description": "Roles: admin, principal. One class (or section) at a time; promoted to the next class by class_order unless to_class_id is sent.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to_academic_year_id\": 2,\n  \"class_id\": 7,\n  \"detained_student_ids\": [],\n  \"left_student_ids\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exams",
+      "item": [
+        {
+          "name": "Save Class Subjects",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saveClassSubjects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saveClassSubjects"
+              ]
+            },
+            "description": "Roles: admin, principal. Replaces the class's subject list for the year (default current).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"class_id\": 7,\n  \"subjects\": [\n    {\n      \"subject_id\": 1\n    },\n    {\n      \"subject_id\": 2\n    },\n    {\n      \"subject_id\": 3\n    },\n    {\n      \"subject_id\": 5,\n      \"is_optional\": true\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Class Subjects",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getClassSubjects?class_id={{class_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getClassSubjects"
+              ],
+              "query": [
+                {
+                  "key": "class_id",
+                  "value": "{{class_id}}"
+                }
+              ]
+            },
+            "description": "Staff incl. teachers."
+          }
+        },
+        {
+          "name": "Create Exam",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/createExam",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "createExam"
+              ]
+            },
+            "description": "Roles: admin, principal. Created as Draft. exam_type: Unit Test, Term, Annual, Practical, Other.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"exam_name\": \"Half Yearly\",\n  \"exam_type\": \"Term\",\n  \"start_date\": \"2027-02-01\",\n  \"end_date\": \"2027-02-12\",\n  \"class_ids\": [\n    7,\n    8,\n    9\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Exams",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getExams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getExams"
+              ]
+            },
+            "description": "Staff incl. teachers. Optional academic_year_id, class_id, status."
+          }
+        },
+        {
+          "name": "Update Exam",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/updateExam/{{exam_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "updateExam",
+                "{{exam_id}}"
+              ]
+            },
+            "description": "Roles: admin, principal. Any of exam_name, exam_type, start_date, end_date, class_ids.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"exam_name\": \"Half Yearly Examination\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Publish Exam",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/publishExam/{{exam_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "publishExam",
+                "{{exam_id}}"
+              ]
+            },
+            "description": "Roles: admin, principal. Families can see it; parents are emailed."
+          }
+        },
+        {
+          "name": "Cancel Exam",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/cancelExam/{{exam_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cancelExam",
+                "{{exam_id}}"
+              ]
+            },
+            "description": "Roles: admin, principal. Reason required.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Merged into the Annual exam\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Save Exam Schedule",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saveExamSchedule",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saveExamSchedule"
+              ]
+            },
+            "description": "Roles: admin, principal. Whole timetable of one class. Draft: replaces; Published: adds new papers only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"exam_id\": 1,\n  \"class_id\": 7,\n  \"papers\": [\n    {\n      \"subject_id\": 1,\n      \"exam_date\": \"2027-02-01\",\n      \"start_time\": \"09:30\",\n      \"end_time\": \"12:30\",\n      \"max_marks\": 100,\n      \"pass_marks\": 35\n    },\n    {\n      \"subject_id\": 2,\n      \"exam_date\": \"2027-02-02\",\n      \"start_time\": \"09:30\",\n      \"end_time\": \"12:30\",\n      \"max_marks\": 100,\n      \"pass_marks\": 35,\n      \"venue\": \"Hall 2\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Copy Exam Schedule",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/copyExamSchedule",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "copyExamSchedule"
+              ]
+            },
+            "description": "Roles: admin, principal. To classes of the exam with no papers yet.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"exam_id\": 1,\n  \"from_class_id\": 7,\n  \"to_class_ids\": [\n    8,\n    9\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Exam Schedule",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getExamSchedule?exam_id={{exam_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getExamSchedule"
+              ],
+              "query": [
+                {
+                  "key": "exam_id",
+                  "value": "{{exam_id}}"
+                }
+              ]
+            },
+            "description": "Staff incl. teachers. Optional class_id. Drafts included."
+          }
+        },
+        {
+          "name": "Reschedule Exam Paper",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rescheduleExamPaper/{{schedule_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rescheduleExamPaper",
+                "{{schedule_id}}"
+              ]
+            },
+            "description": "Roles: admin, principal. Logged; parents emailed when published.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"exam_date\": \"2027-02-08\",\n  \"start_time\": \"09:30\",\n  \"end_time\": \"12:30\",\n  \"reason\": \"School closed for heavy rain\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cancel Exam Paper",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/cancelExamPaper/{{schedule_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cancelExamPaper",
+                "{{schedule_id}}"
+              ]
+            },
+            "description": "Roles: admin, principal. Draft: removed. Published: Cancelled, logged, parents emailed.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Teacher on leave\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get My Exams (parent / student)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/getMyExams?student_id={{student_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getMyExams"
+              ],
+              "query": [
+                {
+                  "key": "student_id",
+                  "value": "{{student_id}}"
+                }
+              ]
+            },
+            "description": "Parent or student token only, no school headers. student_id needed for parents with more than one child."
+          }
+        },
+        {
+          "name": "Get My Exam Schedule (parent / student)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/getMyExamSchedule?exam_id={{exam_id}}&student_id={{student_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getMyExamSchedule"
+              ],
+              "query": [
+                {
+                  "key": "exam_id",
+                  "value": "{{exam_id}}"
+                },
+                {
+                  "key": "student_id",
+                  "value": "{{student_id}}"
+                }
+              ]
+            },
+            "description": "Parent or student token only. Published exams of the child's class."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Marks & Results",
+      "item": [
+        {
+          "name": "Get Result Settings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getResultSettings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getResultSettings"
+              ]
+            },
+            "description": "Staff. Grade scale (default 9-point created on first use) and show_rank_to_families."
+          }
+        },
+        {
+          "name": "Save Result Settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saveResultSettings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saveResultSettings"
+              ]
+            },
+            "description": "Roles: admin, principal. grade_scale replaces the scale (one band must start at 0).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"show_rank_to_families\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Marks Sheet",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getMarksSheet?schedule_id={{schedule_id}}&section_id={{section_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getMarksSheet"
+              ],
+              "query": [
+                {
+                  "key": "schedule_id",
+                  "value": "{{schedule_id}}"
+                },
+                {
+                  "key": "section_id",
+                  "value": "{{section_id}}"
+                }
+              ]
+            },
+            "description": "Roles: admin, principal, classTeacher. section_id only when the class has sections."
+          }
+        },
+        {
+          "name": "Save Marks Sheet",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/saveMarksSheet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "saveMarksSheet"
+              ]
+            },
+            "description": "Roles: admin, principal, classTeacher. Partial saves fine. attendance: Present (default), Absent, Medical, Exempted.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schedule_id\": 1,\n  \"section_id\": 12,\n  \"marks\": [\n    {\n      \"student_id\": 4,\n      \"marks_obtained\": 45\n    },\n    {\n      \"student_id\": 9,\n      \"attendance\": \"Absent\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Submit Marks Sheet",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/submitMarksSheet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "submitMarksSheet"
+              ]
+            },
+            "description": "Every student needs marks or an attendance.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schedule_id\": 1,\n  \"section_id\": 12\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reopen Marks Sheet",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reopenMarksSheet",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reopenMarksSheet"
+              ]
+            },
+            "description": "Roles: admin, principal. Results must be Pending.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schedule_id\": 1,\n  \"section_id\": 12\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Marks Progress",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getMarksProgress?exam_id={{exam_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getMarksProgress"
+              ],
+              "query": [
+                {
+                  "key": "exam_id",
+                  "value": "{{exam_id}}"
+                }
+              ]
+            },
+            "description": "Staff. Every paper x section with entered / students and sheet status."
+          }
+        },
+        {
+          "name": "Download Marks Sheet",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/downloadMarksSheet?schedule_id={{schedule_id}}&section_id={{section_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "downloadMarksSheet"
+              ],
+              "query": [
+                {
+                  "key": "schedule_id",
+                  "value": "{{schedule_id}}"
+                },
+                {
+                  "key": "section_id",
+                  "value": "{{section_id}}"
+                }
+              ]
+            },
+            "description": "Returns .xlsx (Send and Download in Postman)."
+          }
+        },
+        {
+          "name": "Upload Marks Sheet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/uploadMarksSheet?schedule_id={{schedule_id}}&section_id={{section_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "uploadMarksSheet"
+              ],
+              "query": [
+                {
+                  "key": "schedule_id",
+                  "value": "{{schedule_id}}"
+                },
+                {
+                  "key": "section_id",
+                  "value": "{{section_id}}"
+                }
+              ]
+            },
+            "description": "multipart: file = the filled .xlsx.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lock Exam Results",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lockExamResults/{{exam_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lockExamResults",
+                "{{exam_id}}"
+              ]
+            },
+            "description": "Roles: admin, principal. All sheets submitted; calculates results."
+          }
+        },
+        {
+          "name": "Unlock Exam Results",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/unlockExamResults/{{exam_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "unlockExamResults",
+                "{{exam_id}}"
+              ]
+            },
+            "description": "Roles: admin, principal. Locked -> Pending (not after publishing)."
+          }
+        },
+        {
+          "name": "Publish Exam Results",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/publishExamResults/{{exam_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "publishExamResults",
+                "{{exam_id}}"
+              ]
+            },
+            "description": "Roles: admin, principal. Families see results; parents emailed."
+          }
+        },
+        {
+          "name": "Correct Marks",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/correctMarks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "correctMarks"
+              ]
+            },
+            "description": "Roles: admin, principal. After locking; logged; class recalculated.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schedule_id\": 1,\n  \"student_id\": 9,\n  \"marks_obtained\": 20,\n  \"reason\": \"Re-evaluation: page 3 not counted\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Exam Results",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getExamResults?exam_id={{exam_id}}&class_id={{class_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getExamResults"
+              ],
+              "query": [
+                {
+                  "key": "exam_id",
+                  "value": "{{exam_id}}"
+                },
+                {
+                  "key": "class_id",
+                  "value": "{{class_id}}"
+                }
+              ]
+            },
+            "description": "Staff. Rank list with marks per paper. Optional section_id."
+          }
+        },
+        {
+          "name": "Get Report Card",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "school_id",
+                "value": "{{school_id}}"
+              },
+              {
+                "key": "school_code",
+                "value": "{{school_code}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/getReportCard/{{student_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getReportCard",
+                "{{student_id}}"
+              ]
+            },
+            "description": "Staff. Optional academic_year_id."
+          }
+        },
+        {
+          "name": "Get My Results (parent / student)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/getMyResults?student_id={{student_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getMyResults"
+              ],
+              "query": [
+                {
+                  "key": "student_id",
+                  "value": "{{student_id}}"
+                }
+              ]
+            },
+            "description": "Parent or student token only, no school headers. Published results only."
+          }
+        }
+      ]
+    }
+  ]
+}

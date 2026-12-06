@@ -1,0 +1,10 @@
+export { authService } from './auth.service';
+export { schoolService } from './school.service';
+export { studentService } from './student.service';
+export { locationService } from './location.service';
+export { roleService } from './role.service';
+export { mailService } from './mail.service';
+export { fileStorage } from './storage.service';
+export { classService } from './class.service';
+export { departmentService, teacherRoleService, subjectService } from './master.service';
+export { parentService } from './parent.service';
